@@ -34,9 +34,7 @@
   <div class="vazio" *ngIf="svc.itensFiltrados().length === 0">
     <div class="emoji">♻️</div>
     <p>Nenhum material encontrado para esse filtro.</p>
-    <ion-button size="small" fill="outline" (click)="svc.limparFiltros()">
-      Limpar filtros
-    </ion-button>
+    <ion-button size="small" fill="outline" (click)="svc.limparFiltros()">Limpar filtros</ion-button>
   </div>
 
   <ion-button expand="block" (click)="continuar()" [disabled]="!svc.selecionado()">

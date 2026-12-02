@@ -1,0 +1,5 @@
+ion-toolbar { --background: #68a50d; --color: #ffffff; }
+ion-button:not([fill]) { --background: #68a50d; --color: #ffffff; }
+ion-button[fill="outline"] { --color: #68a50d; --border-color: #68a50d; }
+.titulo { text-align: center; margin: 16px 0 4px; }
+.sub { text-align: center; color: #64748b; margin: 0 0 16px; }

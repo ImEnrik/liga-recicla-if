@@ -1,10 +1,13 @@
 <ion-header>
-  <ion-toolbar color="success">
-    <ion-title>Liga Recicla IF</ion-title>
+  <ion-toolbar>
+    <ion-title>Recicla IF</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
+  <h2 class="titulo">♻️ Bem-vindo à Liga</h2>
+  <p class="sub">Registre suas entregas de reciclagem e bata a meta da semana.</p>
+
   <ion-segment [(ngModel)]="modo">
     <ion-segment-button value="login"><ion-label>Entrar</ion-label></ion-segment-button>
     <ion-segment-button value="cadastro"><ion-label>Cadastrar</ion-label></ion-segment-button>
@@ -20,8 +23,5 @@
   <ion-button expand="block" class="ion-margin-top" (click)="enviar()" [disabled]="carregando">
     {{ modo === 'login' ? 'Entrar' : 'Criar conta' }}
   </ion-button>
-
-  <ion-button expand="block" fill="outline" (click)="google()">
-    Entrar com Google
-  </ion-button>
+  <ion-button expand="block" fill="outline" (click)="google()">Entrar com Google</ion-button>
 </ion-content>

@@ -1,0 +1,17 @@
+RECICLA IF - arquivos do app (Ionic Angular standalone)
+
+COMO APLICAR
+1. Descompacte NA RAIZ do projeto (onde fica o package.json), aceitando substituir.
+   Linux/Codespaces: unzip -o recicla-if-codigo.zip
+2. Se ainda nao instalou o Firebase: npm install firebase
+3. ionic serve
+
+SO VOCE PODE FAZER (console do Firebase)
+- Authentication > Sign-in method: ativar "E-mail/senha" e "Google".
+- Firestore Database > Create database (modo producao).
+- Firestore > Regras: colar o conteudo de firestore.rules e Publicar.
+- Authentication > Settings > Authorized domains: "localhost" deve estar na lista.
+
+DEMO (30 s): login > buscar "lata" > escolher Latinhas > Continuar >
+resumo (18/30, "Meta ainda nao atingida", total 26) > Registrar entrega >
+conferir o documento novo em Firestore > colecao "entregas".

@@ -1,5 +1,5 @@
 <ion-header>
-  <ion-toolbar color="success">
+  <ion-toolbar>
     <ion-title>Recicla IF</ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="voltar()">voltar</ion-button>
@@ -8,6 +8,8 @@
 </ion-header>
 
 <ion-content class="ion-padding">
+  <hr class="linha" />
+
   <ion-item lines="none">
     <ion-label>Pontos da semana</ion-label>
     <ion-note slot="end">{{ svc.resumo().pontosSemana }}</ion-note>
@@ -17,18 +19,22 @@
     <ion-note slot="end"><strong>{{ svc.resumo().metaSemanal }}</strong></ion-note>
   </ion-item>
 
-  <ion-item lines="none" [color]="svc.metaAtingida() ? 'success' : 'danger'">
-    <ion-label>{{ svc.mensagemMeta() }}</ion-label>
-  </ion-item>
+  <div class="aviso" [class.ok]="svc.metaAtingida()">{{ svc.mensagemMeta() }}</div>
 
   @if (svc.selecionado(); as item) {
-    <ion-item>
-      <ion-label>{{ item.nome }}</ion-label>
-      <ion-note slot="end">+{{ svc.pontosSelecionado() }}</ion-note>
-    </ion-item>
+    <div class="entrega">
+      <span>{{ item.nome }}</span>
+      <strong>+{{ item.pontos }}</strong>
+    </div>
+    <p class="previsao">
+      Total após a entrega: <strong>{{ svc.totalAposEntrega() }}</strong><br />
+      {{ svc.previsao() }}
+    </p>
+  } @else {
+    <p class="previsao">Nenhum material escolhido. Volte e selecione um.</p>
   }
 
-  <ion-button expand="block" color="success" class="ion-margin-top" (click)="registrar()">
-    Registrar entrega
+  <ion-button expand="block" (click)="registrar()" [disabled]="!svc.podeRegistrar()">
+    {{ svc.salvando() ? 'Salvando...' : 'Registrar entrega' }}
   </ion-button>
 </ion-content>

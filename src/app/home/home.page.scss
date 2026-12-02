@@ -1,36 +1,6 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
-
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
-}
-
-#container a {
-  text-decoration: none;
-}
-.chips {
-  margin: 4px 0 12px;
-}
-.vazio {
-  text-align: center;
-  padding: 24px 8px;
-  color: #64748b;
-  .emoji { font-size: 36px; }
-}
+ion-toolbar { --background: #68a50d; --color: #ffffff; }
+ion-button:not([fill]) { --background: #68a50d; --color: #ffffff; }
+ion-button[fill="outline"] { --color: #68a50d; --border-color: #68a50d; }
+.chips { margin: 4px 0 12px; }
+.vazio { text-align: center; padding: 24px 8px; color: #64748b; }
+.vazio .emoji { font-size: 36px; }

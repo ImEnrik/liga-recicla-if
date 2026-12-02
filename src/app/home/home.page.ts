@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import {
   IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent,
   IonSearchbar, IonChip, IonLabel,
-} from '@ionic/angular/';
+} from '@ionic/angular/standalone';
 import { Faixa, ReciclagemService } from '../reciclagem.service';
 import { AuthService } from '../auth.service';
 import { ItemCardComponent } from '../components/item-card/item-card.component';
@@ -35,7 +35,7 @@ export class HomePage {
     this.svc.selecionar(item);
   }
 
-  trackById(_: number, item: ItemReciclavel) {   // <-- aqui
+  trackById(_: number, item: ItemReciclavel) {
     return item.id;
   }
 

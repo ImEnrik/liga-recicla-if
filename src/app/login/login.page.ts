@@ -1,15 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
   IonHeader, IonToolbar, IonTitle, IonContent, IonItem, IonInput,
   IonButton, IonSegment, IonSegmentButton, IonLabel, ToastController,
-} from '@ionic/angular';
+} from '@ionic/angular/standalone';
 import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
+  styleUrls: ['./login.page.scss'],
   standalone: true,
   imports: [
     FormsModule, IonHeader, IonToolbar, IonTitle, IonContent, IonItem,
@@ -17,28 +18,21 @@ import { AuthService } from '../auth.service';
   ],
 })
 export class LoginPage {
+  private auth = inject(AuthService);
+  private router = inject(Router);
+  private toast = inject(ToastController);
+
   modo: 'login' | 'cadastro' = 'login';
   email = '';
   senha = '';
   carregando = false;
 
-  constructor(
-    private auth: AuthService,
-    private router: Router,
-    private toast: ToastController,
-  ) {}
-
   async enviar() {
-    if (!this.email || !this.senha) {
-      return this.avisar('Preencha e-mail e senha.');
-    }
+    if (!this.email || !this.senha) return this.avisar('Preencha e-mail e senha.');
     this.carregando = true;
     try {
-      if (this.modo === 'cadastro') {
-        await this.auth.cadastrar(this.email, this.senha);
-      } else {
-        await this.auth.entrar(this.email, this.senha);
-      }
+      if (this.modo === 'cadastro') await this.auth.cadastrar(this.email, this.senha);
+      else await this.auth.entrar(this.email, this.senha);
       this.router.navigateByUrl('/home', { replaceUrl: true });
     } catch (e: any) {
       this.avisar(this.traduzir(e?.code));
@@ -65,6 +59,7 @@ export class LoginPage {
       case 'auth/wrong-password':
       case 'auth/user-not-found': return 'E-mail ou senha incorretos.';
       case 'auth/popup-closed-by-user': return 'Login com Google cancelado.';
+      case 'auth/operation-not-allowed': return 'Ative este método no Firebase (Authentication).';
       default: return 'Erro ao autenticar. Tente de novo.';
     }
   }

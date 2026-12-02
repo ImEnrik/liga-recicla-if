@@ -1,0 +1,14 @@
+ion-toolbar { --background: #68a50d; --color: #ffffff; }
+ion-button:not([fill]) { --background: #68a50d; --color: #ffffff; }
+ion-button[fill="outline"] { --color: #68a50d; --border-color: #68a50d; }
+.linha { border: 0; border-top: 1px dashed #cbd5e1; margin: 8px 0 12px; }
+.aviso {
+  margin: 10px 0; padding: 12px; border-radius: 10px;
+  background: #fee2e2; color: #991b1b; font-weight: 700; font-size: 14px;
+}
+.aviso.ok { background: #dcfce7; color: #166534; }
+.entrega {
+  display: flex; justify-content: space-between; padding: 12px; margin-bottom: 8px;
+  background: #f7f9fb; border: 1px solid #dde3ea; border-radius: 10px;
+}
+.previsao { color: #475569; font-size: 13px; margin: 8px 0 16px; }
