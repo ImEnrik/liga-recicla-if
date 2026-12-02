@@ -11,11 +11,15 @@ export class EntregaService {
   async gravar(entrega: Entrega) {
     const user = this.auth.usuario;
     if (!user) throw new Error('Faça login para registrar.');
-    return addDoc(collection(this.db, 'entregas'), {
+    const envio = addDoc(collection(this.db, 'entregas'), {
       ...entrega,
       uid: user.uid,
       email: user.email,
       data: serverTimestamp(),
     });
+    const limite = new Promise<never>((_, rejeitar) =>
+      setTimeout(() => rejeitar(new Error('Tempo esgotado: confira o Firestore.')), 8000),
+    );
+    return Promise.race([envio, limite]);
   }
 }

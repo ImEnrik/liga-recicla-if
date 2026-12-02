@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import {
   IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent,
   IonItem, IonLabel, IonNote, ToastController,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { ReciclagemService } from '../reciclagem.service';
 
 @Component({

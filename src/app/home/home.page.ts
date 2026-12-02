@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import {
   IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent,
   IonSearchbar, IonChip, IonLabel,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { Faixa, ReciclagemService } from '../reciclagem.service';
 import { AuthService } from '../auth.service';
 import { ItemCardComponent } from '../components/item-card/item-card.component';
